@@ -5,5 +5,7 @@ RUN npm install
 COPY . .
 RUN npm run build
 
-FROM nginx:alpine
-COPY --from=builder /app/build /usr/share/nginx/html
+FROM alpine:latest
+WORKDIR /app
+# Копируем сборку сюда, чтобы она была доступна для копирования в volume
+COPY --from=builder /app/build /app/build
